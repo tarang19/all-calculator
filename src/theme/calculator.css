@@ -1,0 +1,189 @@
+.expr-text { color: #6b7280; }
+body.dark .expr-text { color: #e5e7eb; }
+/* Global calculator styles: round keys, shadows, responsive grid */
+
+.calc-container {
+	max-width: 420px;
+	margin: 0 auto;
+	padding: 16px;
+	height: calc(100vh - 56px);
+	box-sizing: border-box;
+}
+
+.calc-surface {
+	border-radius: 28px;
+	padding: 16px;
+	background: #f5f6f8;
+	box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.calc-display {
+	border-radius: 20px;
+	padding: 20px 16px;
+	min-height: 120px;
+	background: linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+	border: 1px solid #cfd6e0;
+	box-shadow: inset 6px 6px 12px rgba(0,0,0,0.04), inset -6px -6px 12px rgba(255,255,255,0.85), 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.result-text {
+	font-size: 56px;
+	font-weight: 800;
+	color: #111827; /* gray-900 */
+}
+
+body.dark .result-text {
+	color: #e5e7eb; /* gray-200 for strong contrast */
+	text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+/* Dark display box styling parity */
+body.dark .calc-display {
+	border: 1px solid rgba(255,255,255,0.08);
+	box-shadow: inset 8px 8px 16px rgba(0,0,0,0.55), inset -6px -6px 14px rgba(255,255,255,0.05), 0 10px 24px rgba(0,0,0,0.45);
+}
+
+.calc-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-rows: repeat(6, 1fr);
+	gap: 12px;
+	flex: 1 1 auto;
+	grid-template-areas:
+		"c lparen rparen mul"
+		"sign perc div sub"
+		"seven eight nine pow"
+		"four five six add"
+		"one two three eq"
+		"dot zero back eq";
+}
+
+.calc-key {
+	height: 100%;
+	border-radius: 9999px;
+	font-size: 20px;
+	font-weight: 600;
+	background: #fafafa;
+	color: #374151;
+	border: 1px solid #cfd6e0;
+	box-shadow: 0 1px 0 #ffffff inset, 0 0 0 3px rgba(0,0,0,0.02), 8px 8px 16px rgba(0,0,0,0.10), -8px -8px 16px rgba(255,255,255,0.9);
+	transition: transform .05s ease, box-shadow .15s ease, background .2s ease;
+}
+
+.calc-key:active {
+	transform: translateY(1px);
+	box-shadow: inset 6px 6px 12px rgba(0,0,0,0.12), inset -6px -6px 12px rgba(255,255,255,0.8);
+}
+
+.calc-key.num { background: #ffffff; border-color: #cfd6e0; }
+
+.calc-key.op {
+	background: #e9ddff;
+	color: #4c1d95;
+	border-color: #bda3ff;
+}
+
+.calc-key.eq {
+	background: linear-gradient(180deg, #7c3aed, #6d28d9);
+	color: #ffffff;
+	grid-row: span 2;
+	height: 100%;
+ 	margin-top: 0;
+ 	margin-bottom: 0;
+  border-color: #6d28d9;
+}
+
+.calc-key.util {
+	background: #ffd89a;
+	color: #92400e;
+	border-color: #ffb84d;
+}
+
+@media (max-height: 700px) {
+	.calc-container { padding: 12px; }
+	.calc-surface { padding: 12px; }
+	.calc-grid { gap: 10px; }
+	.calc-display { min-height: 100px; }
+}
+
+/* Dark theme adjustments when body has class dark */
+body.dark .calc-surface {
+	background: #242a32;
+	box-shadow: 0 28px 70px rgba(0,0,0,0.6);
+}
+
+body.dark .calc-display { background: linear-gradient(180deg, #2b313b, #242a32); }
+
+body.dark .calc-key {
+	background: #2c333d;
+	color: #d1d5db;
+	border: 1px solid rgba(255,255,255,0.06);
+	box-shadow: 10px 10px 20px rgba(0,0,0,0.55), -6px -6px 14px rgba(255,255,255,0.04);
+}
+
+body.dark .calc-key:active {
+	box-shadow: inset 8px 8px 16px rgba(0,0,0,0.55), inset -6px -6px 12px rgba(255,255,255,0.04);
+}
+
+body.dark .calc-key.op { background: linear-gradient(180deg, #5a1ea8, #5b21b6); color: #f3e8ff; }
+body.dark .calc-key.util { background: linear-gradient(180deg, #7a3a0a, #8a4d0e); color: #fde68a; }
+body.dark .calc-key.eq { background: #7c3aed; color: #ffffff; }
+
+/* Toggle switch styling */
+.theme-toggle {
+	width: 58px;
+	height: 30px;
+	border-radius: 999px;
+	position: relative;
+	background: #e5e7eb;
+	border: 1px solid rgba(0,0,0,0.12);
+	box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.8);
+}
+.theme-toggle .knob {
+	position: absolute;
+	top: 50%;
+	left: 4px;
+	transform: translateY(-50%);
+	width: 22px;
+	height: 22px;
+	background: #ffffff;
+	border-radius: 999px;
+	box-shadow: 4px 4px 8px rgba(0,0,0,0.08), -4px -4px 8px rgba(255,255,255,0.8);
+	transition: left .2s ease;
+}
+.theme-toggle.active { background: #111827; border-color: rgba(255,255,255,0.12); }
+.theme-toggle.active .knob { left: 32px; background: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,.3); }
+
+body.dark .theme-toggle { background: #111827; border-color: rgba(255,255,255,0.12); box-shadow: inset 6px 6px 12px rgba(0,0,0,.5), inset -4px -4px 10px rgba(255,255,255,.05); }
+body.dark .theme-toggle .knob { background: #2c333d; box-shadow: 6px 6px 12px rgba(0,0,0,.6), -4px -4px 10px rgba(255,255,255,.05); }
+body.dark .theme-toggle.active .knob { background: #7c3aed; }
+
+/* Grid area helpers */
+.area-c { grid-area: c; }
+.area-lparen { grid-area: lparen; }
+.area-rparen { grid-area: rparen; }
+.area-mul { grid-area: mul; }
+.area-sign { grid-area: sign; }
+.area-perc { grid-area: perc; }
+.area-div { grid-area: div; }
+.area-sub { grid-area: sub; }
+.area-seven { grid-area: seven; }
+.area-eight { grid-area: eight; }
+.area-nine { grid-area: nine; }
+.area-pow { grid-area: pow; }
+.area-four { grid-area: four; }
+.area-five { grid-area: five; }
+.area-six { grid-area: six; }
+.area-add { grid-area: add; }
+.area-one { grid-area: one; }
+.area-two { grid-area: two; }
+.area-three { grid-area: three; }
+.area-eq { grid-area: eq; }
+.area-dot { grid-area: dot; }
+.area-zero { grid-area: zero; }
+.area-back { grid-area: back; }
+
+
